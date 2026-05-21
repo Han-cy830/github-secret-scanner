@@ -1,0 +1,44 @@
+name: "GitHub Secret Scanner"
+description: "扫描 GitHub 仓库中的 API key 泄露并提供修复建议"
+author: "Han-cy830"
+
+branding:
+  icon: "shield"
+  color: "red"
+
+inputs:
+  mode:
+    description: "扫描模式: full, current, history, gitignore"
+    required: false
+    default: "full"
+  rules:
+    description: "自定义规则文件路径"
+    required: false
+  fail-on-found:
+    description: "发现泄露时是否失败"
+    required: false
+    default: "true"
+  auto-fix:
+    description: "是否自动修复并提交"
+    required: false
+    default: "false"
+  create-issue:
+    description: "是否自动创建 Issue"
+    required: false
+    default: "true"
+  github-token:
+    description: "GitHub token"
+    required: false
+    default: ${{ github.token }}
+
+outputs:
+  issues-found:
+    description: "发现的问题数量"
+  critical:
+    description: "Critical 级别问题数量"
+  report-path:
+    description: "报告文件路径"
+
+runs:
+  using: "node20"
+  main: "../dist/action.js"

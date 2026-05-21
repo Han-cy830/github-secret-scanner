@@ -1,0 +1,45 @@
+{
+  "name": "github-secret-scanner",
+  "version": "1.0.0",
+  "description": "检测和修复 GitHub 仓库中的 API key 泄露",
+  "type": "module",
+  "main": "dist/index.mjs",
+  "bin": {
+    "github-secret-scanner": "dist/index.mjs"
+  },
+  "scripts": {
+    "build": "tsup",
+    "dev": "tsup --watch",
+    "test": "vitest run",
+    "test:watch": "vitest",
+    "lint": "tsc --noEmit"
+  },
+  "keywords": [
+    "github",
+    "security",
+    "api-key",
+    "secret-scanner",
+    "leak-detection"
+  ],
+  "author": "Han-cy830",
+  "license": "MIT",
+  "dependencies": {
+    "@actions/core": "^3.0.1",
+    "@actions/github": "^9.1.1",
+    "@octokit/rest": "^21.0.0",
+    "chalk": "^5.3.0",
+    "commander": "^12.0.0",
+    "glob": "^10.3.0",
+    "handlebars": "^4.7.8",
+    "js-yaml": "^4.1.0",
+    "ora": "^8.0.0",
+    "simple-git": "^3.22.0"
+  },
+  "devDependencies": {
+    "@types/js-yaml": "^4.0.9",
+    "@types/node": "^20.11.0",
+    "tsup": "^8.0.0",
+    "typescript": "^5.3.0",
+    "vitest": "^1.2.0"
+  }
+}
